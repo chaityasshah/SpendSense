@@ -1,0 +1,4 @@
+Date,Description,Amount,Type,Reference,Statement Start,Statement End
+2026-06-08,POS Amazon Shopping,1250,DR,ORDER70,2026-06-01,2026-06-30
+2026-06-13,Amazon refund,150,CR,ORDER70,2026-06-01,2026-06-30
+2026-06-15,Netflix,649,DR,NFL230,2026-06-01,2026-06-30
