@@ -30,7 +30,8 @@ st.set_page_config(
 )
 ROOT = Path(__file__).resolve().parent
 LOCAL = (
-    os.environ.get("SPENDSENSE_LOCAL") == "1"
+    not globals().get("SYNTHETIC_ONLY", False)
+    and os.environ.get("SPENDSENSE_LOCAL") == "1"
     and st.get_option("server.address") == "127.0.0.1"
 )
 TODAY = pd.Timestamp.today().to_period("M")

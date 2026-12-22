@@ -9,7 +9,9 @@ from playwright.sync_api import expect, sync_playwright
 
 def check(port):
     with sync_playwright() as driver:
-        browser = driver.chromium.launch(channel="msedge", headless=True)
+        browser = driver.chromium.launch(
+            channel="msedge" if sys.platform == "win32" else None, headless=True
+        )
         expect.set_options(timeout=12000)
         a, b = browser.new_page(), browser.new_page()
 

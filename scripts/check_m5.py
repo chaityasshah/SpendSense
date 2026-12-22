@@ -9,7 +9,9 @@ from playwright.sync_api import expect, sync_playwright
 
 def check(port):
     with sync_playwright() as runner:
-        browser = runner.chromium.launch(channel="msedge", headless=True)
+        browser = runner.chromium.launch(
+            channel="msedge" if sys.platform == "win32" else None, headless=True
+        )
         a, b = browser.new_page(), browser.new_page()
         expect.set_options(timeout=30000)
         for page in (a, b):
