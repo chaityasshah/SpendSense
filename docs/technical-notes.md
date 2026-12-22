@@ -106,7 +106,7 @@ Each row must match the date, description, signed paise and reference in order. 
 
 ## Full V1 roadmap
 
-M3 expanded imports, M6 receipt OCR, M7 Account Aggregator sandbox and M8 validation and packaging are all **in scope**. M8 covers local packaging and validation. M6 and M7 remain planned.
+M3 expanded imports, M6 receipt OCR, M7 Account Aggregator sandbox and M8 validation and packaging are all **in scope**. M8 covers local packaging and validation. [M6](receipt-ocr.md) covers local receipt and limited statement OCR. M7 remains planned.
 
 ## Inputs and limits
 - UTF-8 CSV with headers, date, description and either separate debit/credit fields, signed amount, or amount and DR/CR. Optional columns include Reference, Account Number, Balance, Statement Start and Statement End. Repeated account numbers generate stable masked names. Check nicknames when numbers are absent. The importer skips identical files and asks which account owns overlaps with matching references. Conflicting merchants stay in review. Examples are in examples/. There is no live bank connection.

@@ -19,6 +19,7 @@ MARKERS = (
     b"SecretMarkerM3",
     b"PrivateMarkerM3",
     b"Test market",
+    b"Corner Cafe",
 )
 
 
@@ -144,6 +145,7 @@ if __name__ == "__main__":
                 "check_m3",
                 "check_m4",
                 "check_m5",
+                "check_m6",
             ]:
                 args = [str(port)]
                 if module == "check_browser":

@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "seed": 731927,
+  "parser_sha256": "fd27ea147e03e414908a06c48ca846ab4de09d32bd49b77626eb1ab7c0b4480c",
+  "results": {
+    "clean": {
+      "n": 6,
+      "merchant": 6,
+      "date": 6,
+      "total": 6,
+      "correction": 0,
+      "rejected": 0
+    },
+    "rotated": {
+      "n": 6,
+      "merchant": 6,
+      "date": 6,
+      "total": 4,
+      "correction": 2,
+      "rejected": 0
+    },
+    "dim": {
+      "n": 6,
+      "merchant": 6,
+      "date": 6,
+      "total": 6,
+      "correction": 0,
+      "rejected": 0
+    },
+    "blurred": {
+      "n": 6,
+      "merchant": 0,
+      "date": 0,
+      "total": 0,
+      "correction": 6,
+      "rejected": 6
+    }
+  }
+}

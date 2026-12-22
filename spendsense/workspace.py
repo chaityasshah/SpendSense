@@ -194,12 +194,22 @@ class Book:
         base = self.base
         cash = {}
         actions = []
+        attached = set()
         for action in self.history:
             check(isinstance(action, list) and len(action) in (5, 6))
             op, uid, *args = action
             text(uid, 32)
 
-            if op == "review":
+            if op == "receipt":
+                check(len(args) == 3 and uid not in attached)
+                when, merchant, amount = args
+                day(when)
+                text(merchant, 256)
+                check(paise(amount) > 0)
+                booked = cash[uid]["amount"] if uid in cash else amounts.get(uid)
+                check(booked == -amount)
+                attached.add(uid)
+            elif op == "review":
                 check(len(args) == 3 and uid in amounts)
                 kind, category, original_link = args
                 check(

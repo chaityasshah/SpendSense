@@ -150,7 +150,7 @@ def _pdf(data, password):
         text = page.extract_text()
         if not text.strip():
             raise Problem(
-                "Unsupported scanned or image-only page. Supply a text PDF or CSV."
+                "Unsupported scanned or image-only page. Use local Scan receipts for simple signed tables, or supply a text PDF or CSV."
             )
         if len(text) > 500000:
             raise Problem("Oversized PDF page. Try CSV.")

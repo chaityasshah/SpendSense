@@ -22,6 +22,7 @@ def test_cloud_never_offers_personal_import(monkeypatch):
         next(b for b in app.button if b.label.startswith(label)).click().run()
         assert not app.exception
         assert not app.get("file_uploader")
+        assert not any(b.label == "Scan receipts" for b in app.button)
         assert all("Personal files" not in radio.options for radio in app.radio)
 
     assert not app.exception and len(app.metric) == 4

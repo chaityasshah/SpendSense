@@ -61,6 +61,8 @@ def reset(mode):
 
 
 def navigate(page, category=None):
+    if page != "Scan receipts":
+        s.pop("ocr_result", None)
     s.page = page
     s.focus = category
     st.rerun()
@@ -457,6 +459,9 @@ def import_data():
 def editor(df, uid):
     row = df[df.id == uid].iloc[0]
     st.subheader("Transaction detail")
+    for entry in s.book.history if "book" in s else []:
+        if entry[:2] == ["receipt", uid]:
+            st.text(f"Receipt linked: {entry[3]} on {entry[2]}")
     st.text(f"{row.description}   ·   {money(row.amount / 100)}")
     st.caption(row.reason or "Select a category or change how this row counts.")
     if pd.notna(row.confidence):
@@ -579,6 +584,8 @@ def main():
             ("Model report", "model_training"),
             ("Session settings", "settings"),
         ]
+        if LOCAL:
+            pages.insert(-2, ("Scan receipts", "document_scanner"))
         for title, icon in pages:
             count = (
                 int(s.current.flag.ne("").sum())
@@ -592,7 +599,13 @@ def main():
                 type="primary" if s.page == title else "tertiary",
                 disabled="base" not in s
                 and title
-                not in ("Home", "Import data", "Model report", "Session settings"),
+                not in (
+                    "Home",
+                    "Scan receipts",
+                    "Import data",
+                    "Model report",
+                    "Session settings",
+                ),
             ):
                 navigate(title)
         st.divider()
@@ -609,6 +622,8 @@ def main():
             label = (
                 "Undo cash entry"
                 if s.book.history[-1][0] == "cash"
+                else "Undo receipt link"
+                if s.book.history[-1][0] == "receipt"
                 else "Undo last decision"
             )
             if st.button(label, icon=":material/undo:"):
@@ -632,6 +647,11 @@ def main():
     if s.page == "Session settings":
         session_files()
         views.settings(s, LOCAL, reset)
+        return
+    if LOCAL and s.page == "Scan receipts":
+        from spendsense.scan_view import render
+
+        render(s, install, model)
         return
     if s.page == "Import data":
         import_data()

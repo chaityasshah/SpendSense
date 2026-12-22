@@ -38,11 +38,11 @@
 
 **Decision and reason** — I tested a fresh clone and gave the demo its own entry point that always disables personal imports. Two independent browser sessions let me check that changes in one did not affect the other. I use synthetic markers to check for data left in server output and temporary files.
 
-## M6 · Receipt OCR — planned
+## M6 · Local receipt OCR
 
 **Problem** — Cash receipts are missing from bank exports, and a misread decimal could inflate spending.
 
-**Planned decision and reason** — Extract a draft amount, date and merchant locally. Ask the user to check them and match an existing payment before adding anything. This keeps an uncertain scan from changing totals automatically.
+**Decision and reason** — I used local OCR to propose a merchant, date, total and currency. The user checks the image and can link an existing payment without counting it twice. Six blurry synthetic receipts were rejected, so I kept manual entry and required confirmation.
 
 ## M7 · Account Aggregator sandbox — planned
 
