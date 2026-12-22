@@ -5,3 +5,8 @@ scikit-learn>=1.7,<2
 duckdb>=1.4,<3
 plotly>=6.2,<8
 threadpoolctl>=3.2,<4
+openpyxl>=3.1.5,<4
+pypdf[crypto]>=6,<7
+defusedxml>=0.7,<1
+reportlab>=4.4,<5
+pillow<13

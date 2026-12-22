@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "test": [
+    309871,
+    [
+      2400,
+      2400,
+      100,
+      100
+    ]
+  ],
+  "rule": {
+    "minimum_paise": 10000,
+    "excess_percent": 140,
+    "variation": 5.5
+  },
+  "results": {
+    "before": {
+      "tp": 173,
+      "fp": 370,
+      "fn": 27,
+      "tn": 4430,
+      "precision": 0.31860036832412525,
+      "recall": 0.865,
+      "false_per_100": 7.4,
+      "f_half": 0.36467116357504215
+    },
+    "after": {
+      "tp": 133,
+      "fp": 25,
+      "fn": 67,
+      "tn": 4775,
+      "precision": 0.8417721518987342,
+      "recall": 0.665,
+      "false_per_100": 0.5,
+      "f_half": 0.7992788461538461
+    }
+  }
+}

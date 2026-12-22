@@ -64,10 +64,21 @@ def reviewed(base, actions):
             df.at[key, "category"] = df.at[row.related, "category"]
     for kind in ["income", "transfer", "duplicate"]:
         df.loc[df.kind.eq(kind), "category"] = kind.title()
+    # Keep the source IDs for review. Linked copies share a transaction ID.
+    df["transaction_id"] = df.id
+    linked = df.kind.eq("duplicate") & df.related.isin(df.index)
+    df.loc[linked, "transaction_id"] = df.loc[linked, "related"]
     df["month"] = df.date.dt.to_period("M")
     df["spent"] = -df.amount.where(df.kind.isin(["expense", "refund"]), 0) / 100
     df["earned"] = df.amount.where(df.kind.eq("income"), 0) / 100
     return df.reset_index(drop=True).sort_values("date", ascending=False, kind="stable")
+
+
+def transactions(records):
+    """One contributing row per transaction, without raw statement payloads."""
+    return records.loc[records.kind.ne("duplicate")].drop(
+        columns=["raw_row", "source", "row", "statement"], errors="ignore"
+    )
 
 
 def summaries(df):

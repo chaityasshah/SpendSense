@@ -30,6 +30,8 @@ RAW_COLUMNS = [
 
 # Prefer specific names over generic names (for instance Txn Date over Date).
 _ALIASES = {
+    "currency": ("currency", "currency code", "txn currency"),
+    "status": ("status", "payment status", "transaction status"),
     "account": (
         "account number",
         "account no",
@@ -72,6 +74,11 @@ _ALIASES = {
         "remarks",
         "merchant",
         "payee",
+        "paid to / from",
+        "paid to",
+        "paid by",
+        "merchant name",
+        "to from",
         "memo",
         "transaction remarks",
     ),
@@ -300,6 +307,8 @@ def _amount(fields: dict[str, str], mapping: dict[str, str], reverse: bool) -> i
                 "withdrawal",
                 "out",
                 "expense",
+                "paid",
+                "sent",
             }:
                 expected = -1
             elif direction in {
@@ -310,6 +319,7 @@ def _amount(fields: dict[str, str], mapping: dict[str, str], reverse: bool) -> i
                 "deposit",
                 "in",
                 "income",
+                "received",
             }:
                 expected = 1
             else:
@@ -374,6 +384,20 @@ def parse_rows(
             for field, col in mapping.items()
         }
         try:
+            if fields["currency"].casefold() not in {"", "inr", "rs", "rs.", "\u20b9"}:
+                raise ValueError("Non-INR currency. Supply INR transactions only.")
+            if fields["status"].casefold() not in {
+                "",
+                "success",
+                "successful",
+                "completed",
+                "paid",
+                "settled",
+                "processed",
+            }:
+                raise ValueError(
+                    "Unconfirmed payment status. Check the completed export."
+                )
             when = _date(fields["date"], dayfirst)
             value = _amount(fields, mapping, reverse)
             balance = None

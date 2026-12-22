@@ -1,0 +1,581 @@
+{
+  "generator_sha256": "42cdeeb73c25da3803ff941c0e377dd01c1ea39fc7d32610648a4cc98a17323e",
+  "original": {
+    "Naive": {
+      "monthly": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 22,
+        "FN": 0
+      },
+      "weekly": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 15,
+        "FN": 0
+      },
+      "annual": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 30,
+        "FN": 0
+      },
+      "price change": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 8,
+        "days": 243,
+        "FN": 4
+      },
+      "skipped month": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 61,
+        "FN": 0
+      },
+      "delayed debit": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 48,
+        "FN": 0
+      },
+      "irregular shopping": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular meals": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "food orders": {
+        "cases": 12,
+        "positives": 0,
+        "FP": 12,
+        "FN": 0
+      },
+      "rent": {
+        "cases": 12,
+        "positives": 0,
+        "FP": 12,
+        "FN": 0
+      },
+      "electricity": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "monthly instalment": {
+        "cases": 12,
+        "positives": 0,
+        "FP": 12,
+        "FN": 0
+      },
+      "occasional transfer": {
+        "cases": 12,
+        "positives": 0,
+        "FP": 12,
+        "FN": 0
+      },
+      "All": {
+        "cases": 156,
+        "positives": 72,
+        "TP": 68,
+        "days": 419,
+        "FN": 4,
+        "FP": 48
+      }
+    },
+    "Before": {
+      "monthly": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 10,
+        "FN": 0
+      },
+      "weekly": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 10,
+        "FN": 0
+      },
+      "annual": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 19,
+        "FN": 0
+      },
+      "price change": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 12,
+        "FN": 0
+      },
+      "skipped month": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 9,
+        "FN": 0
+      },
+      "delayed debit": {
+        "cases": 12,
+        "positives": 12,
+        "FN": 7,
+        "TP": 5,
+        "days": 12
+      },
+      "irregular shopping": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular meals": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "food orders": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "rent": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "electricity": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "monthly instalment": {
+        "cases": 12,
+        "positives": 0,
+        "FP": 12,
+        "FN": 0
+      },
+      "occasional transfer": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "All": {
+        "cases": 156,
+        "positives": 72,
+        "TP": 65,
+        "days": 72,
+        "FN": 7,
+        "FP": 12
+      }
+    },
+    "After": {
+      "monthly": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 10,
+        "FN": 0
+      },
+      "weekly": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 11,
+        "FN": 0
+      },
+      "annual": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 19,
+        "FN": 0
+      },
+      "price change": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 12,
+        "FN": 0
+      },
+      "skipped month": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 12,
+        "days": 9,
+        "FN": 0
+      },
+      "delayed debit": {
+        "cases": 12,
+        "positives": 12,
+        "TP": 9,
+        "days": 28,
+        "FN": 3
+      },
+      "irregular shopping": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular meals": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "food orders": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "rent": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "electricity": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "monthly instalment": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "occasional transfer": {
+        "cases": 12,
+        "positives": 0,
+        "FN": 0
+      },
+      "All": {
+        "cases": 156,
+        "positives": 72,
+        "TP": 69,
+        "days": 89,
+        "FN": 3
+      }
+    }
+  },
+  "frozen": {
+    "Naive": {
+      "monthly shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 83,
+        "FN": 0
+      },
+      "weekly shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 38,
+        "FN": 0
+      },
+      "annual shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 83,
+        "FN": 0
+      },
+      "skipped month": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 77,
+        "FN": 0
+      },
+      "amount variation": {
+        "cases": 20,
+        "positives": 20,
+        "FN": 19,
+        "TP": 1,
+        "days": 1
+      },
+      "price increase": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 12,
+        "days": 526,
+        "FP": 7,
+        "FN": 8
+      },
+      "overlap fixed": {
+        "cases": 20,
+        "positives": 40,
+        "TP": 40,
+        "days": 41,
+        "FN": 0
+      },
+      "overlap variable": {
+        "cases": 20,
+        "positives": 40,
+        "FN": 39,
+        "TP": 1,
+        "days": 3
+      },
+      "numbered EMI": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "lender": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "unmarked instalment": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "utility bill": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular purchases": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 18,
+        "FN": 0
+      },
+      "irregular meals": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 19,
+        "FN": 0
+      },
+      "same amount drifting": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "All": {
+        "cases": 300,
+        "positives": 200,
+        "TP": 134,
+        "days": 852,
+        "FN": 66,
+        "FP": 124
+      }
+    },
+    "Before": {
+      "monthly shifts": {
+        "cases": 20,
+        "positives": 20,
+        "FN": 14,
+        "TP": 6,
+        "days": 15
+      },
+      "weekly shifts": {
+        "cases": 20,
+        "positives": 20,
+        "FN": 12,
+        "TP": 8,
+        "days": 9
+      },
+      "annual shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 60,
+        "FN": 0
+      },
+      "skipped month": {
+        "cases": 20,
+        "positives": 20,
+        "FN": 13,
+        "TP": 7,
+        "days": 14
+      },
+      "amount variation": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 11,
+        "FN": 0
+      },
+      "price increase": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 6,
+        "FN": 0
+      },
+      "overlap fixed": {
+        "cases": 20,
+        "positives": 40,
+        "FN": 40
+      },
+      "overlap variable": {
+        "cases": 20,
+        "positives": 40,
+        "FN": 40
+      },
+      "numbered EMI": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "lender": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "unmarked instalment": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "utility bill": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular purchases": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular meals": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "same amount drifting": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "All": {
+        "cases": 300,
+        "positives": 200,
+        "FN": 119,
+        "TP": 81,
+        "days": 115,
+        "FP": 40
+      }
+    },
+    "After": {
+      "monthly shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 13,
+        "days": 39,
+        "FN": 7
+      },
+      "weekly shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 27,
+        "FN": 0
+      },
+      "annual shifts": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 60,
+        "FN": 0
+      },
+      "skipped month": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 19,
+        "days": 40,
+        "FN": 1
+      },
+      "amount variation": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 11,
+        "FN": 0
+      },
+      "price increase": {
+        "cases": 20,
+        "positives": 20,
+        "TP": 20,
+        "days": 6,
+        "FN": 0
+      },
+      "overlap fixed": {
+        "cases": 20,
+        "positives": 40,
+        "TP": 40,
+        "days": 21,
+        "FN": 0
+      },
+      "overlap variable": {
+        "cases": 20,
+        "positives": 40,
+        "FN": 40
+      },
+      "numbered EMI": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "lender": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "unmarked instalment": {
+        "cases": 20,
+        "positives": 0,
+        "FP": 20,
+        "FN": 0
+      },
+      "utility bill": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular purchases": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "irregular meals": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0
+      },
+      "same amount drifting": {
+        "cases": 20,
+        "positives": 0,
+        "FN": 0,
+        "FP": 2
+      },
+      "All": {
+        "cases": 300,
+        "positives": 200,
+        "TP": 152,
+        "days": 204,
+        "FN": 48,
+        "FP": 22
+      }
+    }
+  },
+  "scored_utc": "2026-12-22T08:52:24.440007+00:00"
+}

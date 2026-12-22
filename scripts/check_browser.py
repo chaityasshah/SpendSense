@@ -25,7 +25,11 @@ def check(port, channel):
             for name, content in [
                 ("part1.csv", text),
                 ("copy.csv", text),
-                ("part2.csv", text + b"\n2026-06-04,AnotherShop,-50,TR2,400"),
+                (
+                    "part2.csv",
+                    text.replace(b"UniqueCheckMerchant", b"Paid to UniqueCheckMerchant")
+                    + b"\n2026-06-04,AnotherShop,-50,TR2,400",
+                ),
             ]
         ]
         a.locator('input[type="file"]').set_input_files(files)
@@ -34,6 +38,7 @@ def check(port, channel):
         if not choice.is_visible():
             a.get_by_text("File 3 · part2.csv", exact=True).click()
         choice.click(timeout=10000)
+        a.get_by_text("I checked date order", exact=False).click()
         click(a, "Import and replace workspace")
         expect(a.get_by_text("₹500", exact=True).first).to_be_visible()
         click(a, "Forecast")

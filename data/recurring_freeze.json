@@ -1,0 +1,12 @@
+{
+  "frozen_utc": "2026-12-22T08:51:50.060121+00:00",
+  "seed": 918273,
+  "per_group": 20,
+  "sha256_utf8_lf": {
+    "spendsense/recurring.py": "a2646aee4c93e4bde84943e73aae6d453a6dbd0f611ba9de45a4fd11660f2f7f",
+    "spendsense/classify.py": "b533751d792d782860a6865f337c9301df1c6c13d7a1d72d55220296d60446dd",
+    "scripts/recurring_before.py": "21950e15440d6067de81b1f84bd13472c19189d01739938768117a042dc17299",
+    "scripts/recurring_score.py": "529e87e2728f96be81662f9ab6d5efe9bf97117175f89c9daeda3e286f83b0ed",
+    "scripts/evaluate_recurring.py": "526415a3b8a82635555129c70dbdce144629b4b0e42682ef60c37872efa3de95"
+  }
+}

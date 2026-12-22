@@ -17,3 +17,7 @@ __pycache__/
 *.env
 *.zip
 private/
+spendsense-session-*.json
+session-exports/
+samples_private/
+samples_thirdparty/

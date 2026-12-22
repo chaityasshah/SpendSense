@@ -26,8 +26,8 @@ def test_empty_or_uncovered_latest_month_has_no_forecast():
     [
         ([23.45], 23.45),
         ([10, 20], 20),
-        ([0, 10, 10], 6.67),
-        ([100, 50, 20, 30, 40], 30),
+        ([0, 10, 10], 10),
+        ([100, 50, 20, 30, 40], 40),
     ],
 )
 def test_short_histories_use_simple_estimates_only(amounts, expected):
@@ -35,7 +35,7 @@ def test_short_histories_use_simple_estimates_only(amounts, expected):
     assert result["total"] == expected
     assert not result["breakdown"]
     assert not result["is_holdout"]
-    assert not result["validation_mae"]
+    assert bool(result["validation_mae"]) == (len(amounts) >= 4)
 
 
 def test_explicit_and_omitted_missing_months_break_history_but_zeros_count():
@@ -43,7 +43,7 @@ def test_explicit_and_omitted_missing_months_break_history_but_zeros_count():
     for sample in (data, data.dropna().sort_index(ascending=False)):
         result = forecast(sample)
         assert result["months"] == 3
-        assert result["total"] == 10
+        assert result["total"] == 20
         assert result["target_month"] == "2024-02"
         assert "gap" in result["note"]
 

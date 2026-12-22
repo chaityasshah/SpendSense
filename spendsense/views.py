@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from . import classify
+from . import classify, everyday, recurring
 from .forecast import forecast
 
 PURPLE = "#6154E7"
@@ -86,7 +86,11 @@ def stats(history, month, comparable):
         ("savings", "Net savings", "savings", "violet"),
         ("rate", "Savings rate", "donut_large", "blue"),
     ]
-    for box, (key, label, icon, color) in zip(st.columns(4), cards):
+    if values.income.iloc[-1] <= 0:
+        cards = cards[:-1]
+    for box, (key, label, icon, color) in zip(
+        st.columns(len(cards)), cards, strict=True
+    ):
         value = values[key].iloc[-1]
         delta = None
         if prev is not None:
@@ -203,9 +207,12 @@ def overview(df, month, history, categories, go_to, monthly, complete):
         for i, (name, amount) in enumerate(amounts.head(3).items()):
             old = categories.loc[month - 1, name] if comparable else None
             detail = f"{money(amount)} spent this month."
-            if old is not None and old == amount:
-                detail = "Unchanged from last month."
-            elif old is not None and old > 0:
+            if (
+                old is not None
+                and old > 0
+                and abs(amount - old) >= 100
+                and abs(amount - old) >= old * 0.10
+            ):
                 detail = f"{money(abs(amount - old))} {'more' if amount >= old else 'less'} than {(month - 1).strftime('%B')} ({abs(amount - old) / old:.0%})."
             if st.button(
                 f"{name}   ·   {money(amount)}",
@@ -248,7 +255,7 @@ def chart_donut(fig, amounts):
     st.plotly_chart(fig, theme=None, config={"displayModeBar": False})
 
 
-def insights(df, month, history, categories, complete):
+def insights(df, month, history, categories, complete, records):
     now = df[df.month == month]
     patterns(df, month, history, categories, complete)
     a, b = st.columns(2)
@@ -289,7 +296,9 @@ def insights(df, month, history, categories, complete):
     with a.container(border=True):
         st.subheader("Daily spending")
         days = pd.date_range(month.start_time, month.end_time)
-        daily = now.groupby("date").spent.sum().reindex(days, fill_value=0)
+        daily = now.groupby("date").spent.sum().reindex(days)
+        coverage = everyday.coverage_days(records, days[0], days[-1])
+        daily.loc[coverage] = daily.loc[coverage].fillna(0)
         grid = pd.DataFrame(
             {
                 "week": (days.day - 1 + days[0].weekday()) // 7,
@@ -305,7 +314,7 @@ def insights(df, month, history, categories, complete):
                 z=mat.values,
                 text=nums.fillna("").values,
                 texttemplate="%{text}",
-                x="Mon Tue Wed Thu Fri Sat Sun".split(),
+                x=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
                 colorscale=["#ECEAFE", PURPLE],
                 xgap=5,
                 ygap=5,
@@ -344,6 +353,25 @@ def forecasts(monthly):
         border=True,
     )
     st.write("**Selected method**", f["method"])
+    if not f["method_mae"]:
+        st.caption(
+            "Last-month baseline MAE unavailable until a second complete month is observed."
+        )
+    else:
+        st.dataframe(
+            [
+                {
+                    "Method": name,
+                    "MAE": money(error),
+                    "Months scored": len(f["backtest"]),
+                }
+                for name, error in f["method_mae"].items()
+            ],
+            hide_index=True,
+        )
+    st.caption(
+        "Target is monthly purchases less posted refunds. Predictions are floored at zero. Subscription projections are excluded."
+    )
     st.caption(f["note"])
     if f["validation_mae"]:
         st.caption(
@@ -543,37 +571,71 @@ def patterns(df, month, history, categories, complete):
                 st.write(
                     f"Your savings rate went from **{prior.savings / prior.income:.1%}** to **{latest.savings / latest.income:.1%}**."
                 )
-            changes = current - categories.loc[month - 1]
-            if not changes.empty and changes.abs().max() > 0:
-                key = changes.abs().idxmax()
-                st.write(
-                    f"{key} changed the most. You spent **{money(abs(changes[key]))} {'more' if changes[key] > 0 else 'less'}** than last month."
+            explanations = {
+                name: change
+                for name in current.index
+                if (change := recurring.explain(df, month, name))
+            }
+            if explanations:
+                choice = st.selectbox(
+                    "Explain category",
+                    sorted(explanations, key=lambda k: -abs(explanations[k].delta)),
                 )
+                change = explanations[choice]
+                direction = "increased" if change.delta > 0 else "decreased"
+                st.write(
+                    f"**{choice} {direction} by {money(abs(change.delta) / 100)}** ({change.delta / change.previous:+.1%})."
+                )
+                for name, value in change.drivers:
+                    movement = "more" if value > 0 else "less"
+                    st.text(
+                        f"You spent {money(abs(value) / 100)} {movement} at {name}."
+                    )
+                if change.rest:
+                    remaining = (
+                        "Other restaurants" if choice == "Dining" else "Other merchants"
+                    )
+                    movement = "more" if change.rest > 0 else "less"
+                    st.text(
+                        f"You spent {money(abs(change.rest) / 100)} {movement} at {remaining.lower()} combined."
+                    )
+                for period, count, total in zip(
+                    [month - 1, month],
+                    change.counts,
+                    [change.previous, change.current],
+                    strict=True,
+                ):
+                    label = period.strftime("%B %Y")
+                    if count:
+                        average = round(total / count)
+                        residual = total - count * average
+                        adjustment = (
+                            f" + ({money(residual / 100)} rounding)" if residual else ""
+                        )
+                        st.write(
+                            f"{label} · {count} payments × {money(average / 100)} average{adjustment} = **{money(total / 100)}**"
+                        )
+                    else:
+                        st.write(f"{label} · No payments")
+                    with st.expander(f"See {choice} payments for {label}"):
+                        display_rows(
+                            df[
+                                df.category.eq(choice)
+                                & df.month.eq(period)
+                                & df.kind.isin(["expense", "refund"])
+                            ],
+                            True,
+                        )
+            else:
+                st.caption(
+                    "No category with prior spending changed by both INR 100 and 10%."
+                )
+            st.caption(
+                "Compared with the previous complete month. Net payments include refunds as credits."
+            )
         else:
             st.caption(
                 "Month-to-month changes need two consecutive months of coverage."
-            )
-        available = current.index[current.ne(0)].tolist()
-        if compare:
-            available = list(changes.abs().sort_values(ascending=False).index)
-        if not available:
-            return
-        choice = st.selectbox("Explain category", available)
-        detail = f"{choice} totalled {money(current[choice])}"
-        if current.sum() > 0 and current[choice] >= 0:
-            detail += f" ({current[choice] / current.sum():.1%} of net spending)"
-        if compare:
-            old = categories.loc[month - 1, choice]
-            detail += f", compared with {money(old)} last month"
-            if old > 0:
-                detail += f" ({changes[choice] / old:+.1%})"
-        st.write(detail + ".")
-        with st.expander("See the underlying payments"):
-            display_rows(
-                df[
-                    df.category.eq(choice)
-                    & df.month.isin([month, month - 1] if compare else [month])
-                ]
             )
         if month in complete:
             with st.expander("Compare weekend and weekday purchases"):

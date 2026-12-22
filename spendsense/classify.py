@@ -39,7 +39,7 @@ REVIEW_THRESHOLD = 0.60
 _BANK_PREFIX = re.compile(
     r"^(?:imps-\d+-[^-]+-[^-]+-|neft dr-[^-]+-[^-]+-|ach/tp ach\s+|"
     r"(?:upi|pos|card|emi|debit card|neft|imps|ach)[\s:/_-]+(?:dr[\s:/_-]+)?)",
-    re.I,
+    re.IGNORECASE,
 )
 _CITY = re.compile(
     r"(?:BANGALORE|MUMBAI|DELHI|PUNE|HYDERABAD|GURGAON|CHENNAI)(?: IN)?$"
@@ -47,13 +47,14 @@ _CITY = re.compile(
 _GENERIC = {"payment", "recharge", "india", "upi", "store", "debit", "purchase"}
 _DETAILS = re.compile(
     r"(?:[/\s-][\w.]+@[\w.]+.*|[/\s-]ref[#: ]*\d+.*|[/\s-](?:payment|upi)/.*)$",
-    re.I,
+    re.IGNORECASE,
 )
 
 
 def merchant(description: str) -> str:
     """Best-effort display label. The source row remains unchanged."""
     value = _BANK_PREFIX.sub("", description.strip()[:512])
+    value = re.sub(r"^paid\s+to\s+", "", value, flags=re.IGNORECASE)
     value = _DETAILS.sub("", value)
     value = re.sub(r"(?<!\w)\d{3,}(?!\w)", " ", value)
     value = _CITY.sub("", value.strip())

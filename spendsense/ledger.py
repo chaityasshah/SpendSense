@@ -9,23 +9,23 @@ import pandas as pd
 
 from .imports import infer_dayfirst, parse_rows, read_csv, suggest_mapping
 
-__all__ = ["read_csv", "suggest_mapping", "infer_dayfirst", "parse_rows", "reconcile"]
+__all__ = ["infer_dayfirst", "parse_rows", "read_csv", "reconcile", "suggest_mapping"]
 
 _REFERENCE = re.compile(
     r"\b(?:upi(?:[-/](?:dr|cr))?|utr|rrn|ref(?:erence)?|txn\s*id)[\s:/#-]+(\d{9,18})\b"
     r"|\b(\d{12})[-/]upi\b",
-    re.I,
+    re.IGNORECASE,
 )
 _REFUND = re.compile(
-    r"\b(?:refund(?:ed)?|reversal|reversed|chargeback|revert(?:ed)?)\b", re.I
+    r"\b(?:refund(?:ed)?|reversal|reversed|chargeback|revert(?:ed)?)\b", re.IGNORECASE
 )
 _OWN = re.compile(
     r"\b(?:self|own (?:account|a/c)|internal transfer|transfer between accounts|"
     r"(?:credit card|card|cc) (?:bill |auto )?(?:pay(?:ment)?|repayment)|"
     r"wallet (?:top ?up|load|recharge))\b",
-    re.I,
+    re.IGNORECASE,
 )
-_MOVE = re.compile(r"\b(?:transfer|imps|neft|rtgs|trf|tfr|xfer)\b", re.I)
+_MOVE = re.compile(r"\b(?:transfer|imps|neft|rtgs|trf|tfr|xfer)\b", re.IGNORECASE)
 
 
 def _reference(row: dict) -> str:
@@ -51,6 +51,7 @@ def _words(text: str) -> str:
 
 
 def _merchant(text: str) -> str:
+    text = re.sub(r"^paid\s+to\s+", "", text.strip(), flags=re.IGNORECASE)
     ignored = {
         "upi",
         "pos",
@@ -92,7 +93,12 @@ def _duplicates(rows: list[dict]) -> None:
         uid = row["id"]
         key = (row["_account"], row["date"], row["amount"])
         ref = row["_ref"]
-        text_key = (*key, _words(row["description"]))
+        merchant = _merchant(row["description"])
+        text_key = (
+            *key,
+            merchant or _words(row["description"]),
+            bool(_REFUND.search(row["description"])),
+        )
         if uid in seen_id:
             original, count = seen_id[uid]
             seen_id[uid] = original, count + 1
@@ -111,7 +117,11 @@ def _duplicates(rows: list[dict]) -> None:
                 (row["date"], row["amount"], ref), row
             )
             if match and (
-                _merchant(row["description"]) != _merchant(match["description"])
+                merchant != _merchant(match["description"])
+                or (
+                    not merchant
+                    and _words(row["description"]) != _words(match["description"])
+                )
                 or bool(_REFUND.search(row["description"]))
                 != bool(_REFUND.search(match["description"]))
             ):
@@ -131,9 +141,7 @@ def _duplicates(rows: list[dict]) -> None:
                 )
                 continue
             seen_ref[(*key, ref)] = row
-            if match_across["_account"] != row["_account"] and _merchant(
-                row["description"]
-            ) == _merchant(match_across["description"]):
+            if match_across["_account"] != row["_account"]:
                 _mark(
                     row,
                     "Matching reference across different account names. Check for overlapping files.",
@@ -256,12 +264,15 @@ def _transfers(rows: list[dict]) -> None:
                     continue
                 both_refs = debit["_ref"] and credit["_ref"]
                 if (
-                    both_refs
-                    and debit["_ref"] == credit["_ref"]
-                    and (debit["_move"] or credit["_move"])
+                    (
+                        both_refs
+                        and debit["_ref"] == credit["_ref"]
+                        and (debit["_move"] or credit["_move"])
+                    )
+                    or debit["_own"]
+                    and credit["_own"]
+                    and not both_refs
                 ):
-                    confirmed.append(credit)
-                elif debit["_own"] and credit["_own"] and not both_refs:
                     confirmed.append(credit)
                 elif debit["_move"] or credit["_move"]:
                     possible.append(credit)

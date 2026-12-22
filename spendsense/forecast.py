@@ -27,7 +27,7 @@ def _covered_suffix(monthly):
     return ordered.iloc[start:]
 
 
-def _candidates(values):
+def _candidates(values, *, all_origins=False):
     """At position t, every prediction uses only rows strictly before t.
 
     Axis 1 holds methods and axis 2 holds the overall total, then categories.
@@ -36,14 +36,14 @@ def _candidates(values):
     n, series = values.shape
     estimates = np.zeros((n + 1, len(_METHODS), series))
     estimates[1:, 0] = values
-    for t in range(max(3, n - 18), n + 1):
+    for t in range(3 if all_origins else max(3, n - 18), n + 1):
         estimates[t, 1] = values[t - 3 : t].mean(axis=0)
 
     # Fit a gradual trend and an annual cycle for all series in one call.
     years = np.arange(n + 1) / 12
     phase = 2 * np.pi * years
     calendar = np.column_stack((years, np.sin(phase), np.cos(phase)))
-    for t in range(max(12, n - 18), n + 1):
+    for t in range(11 if all_origins else max(12, n - 18), n + 1):
         model = Ridge(alpha=1.0).fit(calendar[:t], values[:t])
         estimates[t, 2] = model.predict(calendar[t : t + 1])[0]
     # All amounts stay in whole paise until presentation.
@@ -52,8 +52,8 @@ def _candidates(values):
 
 def _select(values, estimates, stop):
     """Choose a method per series without seeing month stop or anything later."""
-    if stop < 6:
-        return np.full(values.shape[1], 0 if stop < 3 else 1), {}
+    if stop < 4:
+        return np.zeros(values.shape[1], dtype=int), {}
 
     # Require at least one annual cycle for Ridge and six comparisons with it.
     count = 3 if stop >= 18 else 2
@@ -127,6 +127,7 @@ def forecast(monthly: pd.DataFrame) -> dict:
         "mae": None,
         "baseline_mae": None,
         "category_mae": {},
+        "method_mae": {},
         "validation_mae": {},
         "is_holdout": False,
     }
@@ -144,7 +145,9 @@ def forecast(monthly: pd.DataFrame) -> dict:
     methods, scores = _select(values, estimates, cutoff)
     prediction = estimates[n, methods, columns]
 
-    start = min(n, max(3, n - 6))
+    # Score every available prior forecast up to six, keeping at least
+    # three earlier observations for the category eligibility window.
+    start = max(1 if n <= 3 else 3, n - 6)
     previous = np.empty_like(values[start:])
     for i, t in enumerate(range(start, n)):
         # With short histories, replay the decision available at each date.
@@ -162,6 +165,13 @@ def forecast(monthly: pd.DataFrame) -> dict:
                 "baseline": baseline / 100,
             }
         )
+        result["method_mae"] = {
+            name: round(
+                float(np.abs(estimates[start:n, index, 0] - actual).mean()) / 100, 2
+            )
+            for index, name in enumerate(_METHODS)
+            if start >= (1, 3, 12)[index] and (index != 2 or n >= 18)
+        }
         result["mae"] = round(float(errors[:, 0].mean()) / 100, 2)
         result["baseline_mae"] = round(float(np.abs(baseline - actual).mean()) / 100, 2)
 

@@ -1,0 +1,133 @@
+{
+  "trials": [
+    {
+      "weight": 0,
+      "clean": true,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 0,
+      "clean": true,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 0,
+      "clean": false,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 0,
+      "clean": false,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 1,
+      "clean": true,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 1,
+      "clean": true,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 1,
+      "clean": false,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 1,
+      "clean": false,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 2,
+      "clean": true,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 2,
+      "clean": true,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 2,
+      "clean": false,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 2,
+      "clean": false,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 4,
+      "clean": true,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 4,
+      "clean": true,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 4,
+      "clean": false,
+      "fallback": false,
+      "f1": 1.0,
+      "equal": 1.0
+    },
+    {
+      "weight": 4,
+      "clean": false,
+      "fallback": true,
+      "f1": 1.0,
+      "equal": 1.0
+    }
+  ],
+  "best": {
+    "weight": 0,
+    "clean": true,
+    "fallback": false,
+    "f1": 1.0,
+    "equal": 1.0
+  },
+  "hashes": {
+    "kaggle_candidate.py": "cdaf1d6b5aec567179d9ffa54fd037564d837d5ee50c7215e933f7702a0b1f14",
+    "kaggle_study.py": "614acd632bc8e6005ff5792404da3502f19e1108ab3904132d8be2cc169358a2",
+    "transfer.py": "cce51bd8d7ac11231b576427b66a8425792558b45cca3d30761e9914601328d4",
+    "evaluate.py": "6d0eac8b74f74b96a6216a66782e840a7e87d36b5aec0eee0d33eb5b1adcaf7c",
+    "classify.py": "fea6f344a8d096df9adb0340c2c37271d8a5aed95af45b4cfeb3a5667a318616",
+    "synthetic_indian_transactions.csv": "b05043a303e4e5ef83d0140c884d9dffd15cac8dddab084a31d3a5a9d3abf589",
+    "study_predictions.csv": "1ce9ae5daddeec7e9c448c43b0dd59677a2926a6a9db8a32bd9fd0a1f21a6b99"
+  },
+  "split": "e8f0fbf44c7f46e759d50da5f30b779ab2b46a0457fe865779fbcda4f7def1a1"
+}
