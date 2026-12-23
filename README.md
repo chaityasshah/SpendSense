@@ -22,7 +22,7 @@ Built with Python, Streamlit, pandas, DuckDB, scikit-learn and Plotly. The demo 
 
 Open **AA Simulation** and choose fictional accounts and dates in June 2026. Request consent, approve it as the simulated account holder, then fetch twice. The second fetch adds no rows. Try the outage switch, expiry and revocation. Results appear in a separate Simulation ledger, leaving your dashboard untouched.
 
-This Simulation runs entirely inside the app with bundled examples. No credentials, live bank data or Setu requests are involved. **Provider verification pending.** [Simulation scope and limitations](docs/technical-notes.md#account-aggregator-simulation)
+This Simulation runs entirely inside the app with bundled examples. No credentials, live bank data or Setu requests are involved. **Provider verification pending.** [Simulation scope and limitations](docs/technical-notes.md)
 
 ## How it works
 
