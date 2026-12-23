@@ -33,6 +33,10 @@ The parser was fixed before the [single scoring run](../data/receipt_study.json)
 
 All six blurred receipts were rejected. We counted each rejection as a miss on all three fields. Of the 18 readable receipts, two needed a total correction. This measures mismatches against generated truth, not user behavior. Currency is checked separately by the user. The small sample lacks handwriting, complex layouts and real photographs.
 
+## Release replay on previously inspected synthetic receipts
+
+The [current parser replay](../data/receipt_replay.json) matched merchant, date and total on every clean, tilted and dim receipt. It rejected all six blurred receipts. That gives 18/24 for each field. The original 16/24 total result above belongs to the earlier parser. The two tilted examples informed the label fix, so this replay measures regression behavior only.
+
 ## Tilted receipt follow-up
 
 A diagnostic replay of the original two misses showed that RapidOCR read both numbers correctly but returned Grand Tota1. The old parser ignored this label. The revised parser recognizes that specific confusion without replacing digits in prices. A mismatch with subtotal plus recognized tax and tip now requires separate acknowledgement. Ambiguous breakdowns and discounts are excluded from the calculation. A blank total needs manual entry. Unreadable images show a retake or manual entry message.

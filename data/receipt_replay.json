@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "seed": 731927,
+  "parser_sha256": "bcb203f2f021ba88f94c3f0a52a6b2551bf1234b3e958df442cfd6fb367edd89",
+  "results": {
+    "clean": {
+      "n": 6,
+      "merchant": 6,
+      "date": 6,
+      "total": 6,
+      "correction": 0,
+      "rejected": 0
+    },
+    "rotated": {
+      "n": 6,
+      "merchant": 6,
+      "date": 6,
+      "total": 6,
+      "correction": 0,
+      "rejected": 0
+    },
+    "dim": {
+      "n": 6,
+      "merchant": 6,
+      "date": 6,
+      "total": 6,
+      "correction": 0,
+      "rejected": 0
+    },
+    "blurred": {
+      "n": 6,
+      "merchant": 0,
+      "date": 0,
+      "total": 0,
+      "correction": 6,
+      "rejected": 6
+    }
+  },
+  "scope": "Synthetic release replay on previously inspected examples"
+}

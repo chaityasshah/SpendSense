@@ -26,3 +26,13 @@ Two optional PDF tests skip on a clean clone because their external fixtures are
 The local pre-publication review found author and committer email metadata, a [licensed synthetic training CSV](../data/README.md), three fictional example CSVs and aggregate benchmark reports. The private sample directories, external benchmark files and session downloads are excluded. Review history again if commits change before publishing. Author metadata travels with Git history.
 
 For an approved private Streamlit Community Cloud demo, the intended entry point is `cloud_demo.py` on `main` with root `requirements.txt`. Keep access private, leave local mode unset and supply no bank credentials, samples or secrets. The entry point forces the synthetic interface even if local mode is set. Statement and JSON upload widgets and personal cash entry are absent. Preview with `python -m scripts.check_release --demo-only`. After any approved deployment, verify access restrictions and both import screens again. This project has no automatic deployment step.
+
+## Release replay
+
+Run `python -m scripts.check_release --screenshots` in the development environment to refresh the synthetic overview, forecast, repeated Simulation fetch and local receipt draft. The local check also exercises the arithmetic warning, confirmation, undo and blurry-image message in isolated sessions.
+
+For the README audit we ran the scoring functions with the archived splits and rules. We directed one-shot outputs to fresh temporary paths and kept the original scores intact. Replaying inspected examples cannot establish independent accuracy.
+
+- **Synthetic** — `evaluate` checked reserved merchants. `evaluate_imports` checked generated statements. `evaluate_recurring` and `frozen_recurring` checked the original and challenge histories. `alert_experiment` used its fixed test seed and both rules. `rolling_evidence` and `evaluate_m5` report different forecast windows.
+- **Synthetic OCR** — [Release replay](../data/receipt_replay.json) records the current result on the original images. [Tilted follow-up](../data/tilt_study.json) reproduced the separate comparison. See [the study notes](receipt-ocr.md) for the change in parser behavior.
+- **Third-party synthetic** — `kaggle_study` reproduced the mapped classification report. `kaggle_candidate` reproduced the reserved-template comparison with the saved choice. The PDF comparison used the same field checks on each of the three external pairs. Both AgamiAI scans failed the size gate. These inputs stay outside Git.

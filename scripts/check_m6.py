@@ -26,7 +26,7 @@ def sample():
     return buf.getvalue()
 
 
-def check(port):
+def check(port, capture=False):
     with sync_playwright() as driver:
         browser = driver.chromium.launch(
             channel="msedge" if sys.platform == "win32" else None
@@ -53,6 +53,10 @@ def check(port):
             a.get_by_role("button", name="Add confirmed cash purchase")
         ).to_be_disabled()
         expect(b.get_by_label("Receipt merchant")).to_have_count(0)
+        if capture:
+            a.set_viewport_size({"width": 1440, "height": 1450})
+            a.wait_for_timeout(1500)
+            a.screenshot(path="docs/images/receipt.png", animations="disabled")
         total = a.get_by_label("Final total including tax and tip")
         total.fill("450.08")
         total.press("Enter")
@@ -93,4 +97,4 @@ def check(port):
 
 
 if __name__ == "__main__":
-    check(int(sys.argv[1]))
+    check(int(sys.argv[1]), "--screenshots" in sys.argv)

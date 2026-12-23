@@ -42,13 +42,17 @@
 
 **Problem** — Cash receipts are missing from bank exports, and a misread decimal could inflate spending.
 
-**Decision and reason** — I used local OCR to propose a merchant, date, total and currency. The user checks the image and can link an existing payment without counting it twice. Six blurry synthetic receipts were rejected, so I kept manual entry and required confirmation.
+**Decision and reason** — I used RapidOCR offline to propose a merchant, date, total and currency. The user checks the image and can link an existing payment without counting it twice. Six blurry synthetic receipts were rejected, so I kept manual entry and required confirmation.
+
+**Show the evidence** — [Compare the receipt with the draft](images/receipt.png). The parser missed a label on tilted receipts. I added a label check and an arithmetic warning. On a separate synthetic set, both versions matched 14 of 20 totals and left six blank. I can demonstrate the safeguard, but I cannot claim an accuracy gain.
 
 ## M7 · Account Aggregator Simulation
 
 **Problem** — How can I demonstrate consent and avoid double counting without access to a provider sandbox?
 
 **Decision and reason** — I built a local Simulation with fictional accounts and a separate session ledger. Selecting accounts and dates fixes what can be read. Approval, denial, expiry and revocation determine whether a fetch succeeds. Repeating a fetch keeps the same source keys so the same payments count once. Setu provider verification is pending.
+
+**Show the evidence** — [Fetch twice](images/simulation.png). The synthetic ledger stays at 10 source rows and ₹4,049 provisional spending. An outage preserves the last result. Revoking removes it and blocks another fetch. This tests the app's consent logic. A real provider would still need to verify identity and enforce consent.
 
 ## If asked about the ML score
 

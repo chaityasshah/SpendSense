@@ -120,6 +120,7 @@ def demo(port, capture):
                 expect(page.get_by_text(ready, exact=True).first).to_be_visible()
             expect(page.locator('input[type="file"]')).to_have_count(0)
             expect(page.get_by_text("Personal files", exact=True)).to_have_count(0)
+            expect(page.get_by_role("button", name="Scan receipts")).to_have_count(0)
             if label == "AA Simulation":
                 for action, expected in [
                     ("Request Simulation consent", "Simulation consent · Pending"),
@@ -137,6 +138,12 @@ def demo(port, capture):
                     page.get_by_role("button", name=action).click()
                     expect(page.get_by_text(expected, exact=True).first).to_be_visible()
                     expect(page.locator('input[type="file"]')).to_have_count(0)
+                    if capture and expected.startswith("Already fetched"):
+                        page.set_viewport_size({"width": 1440, "height": 1320})
+                        page.wait_for_timeout(1200)
+                        page.screenshot(
+                            path="docs/images/simulation.png", animations="disabled"
+                        )
                 expect(
                     page.get_by_role("button", name="Fetch Simulation records")
                 ).to_have_count(0)
@@ -173,6 +180,8 @@ if __name__ == "__main__":
                     args = ["--port", str(port)]
                     if sys.platform == "win32":
                         args += ["--channel", "msedge"]
+                if module == "check_m6" and opts.screenshots:
+                    args.append("--screenshots")
                 subprocess.run(
                     [sys.executable, "-m", "scripts." + module, *args],
                     check=True,
