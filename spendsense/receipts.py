@@ -71,7 +71,9 @@ def read(image, engine=None):
         or cv2.Laplacian(cv2.cvtColor(pixels, cv2.COLOR_RGB2GRAY), cv2.CV_64F).var()
         < 10
     ):
-        raise ValueError("Blurry or blank image. Retake with sharper focus.")
+        raise ValueError(
+            "Blurry or blank image. Retake with sharper focus or use manual cash entry."
+        )
     try:
         if engine is None:
             from rapidocr_onnxruntime import RapidOCR
@@ -112,6 +114,53 @@ def scan(images):
     return result
 
 
+def _label(line):
+    # Correct the label only. Never infer a digit in a price.
+    return re.sub(
+        r"^((?:(?:grand|sub|net)\s*)?tota)1(?=\s|:|$)",
+        r"\g<1>l",
+        line.strip(),
+        flags=re.IGNORECASE,
+    )
+
+
+def component_total(lines):
+    """Conservative check of a simple itemized bill in paise."""
+    parts = {}
+    for raw in lines:
+        line = _label(raw)
+        if re.search(
+            r"\b(discount|coupon|service|rounding|delivery|gst|cgst|sgst|cess|fee|rebate)\b",
+            line,
+            re.IGNORECASE,
+        ):
+            return None
+        if not re.match(r"^(?:sub\s*total|tax|tip)\b", line, re.IGNORECASE):
+            continue
+        match = re.fullmatch(
+            r"(sub\s*total|tax|tip)\s*:?\s*(?:INR|Rs\.?|\u20b9)?\s*([\d,]+(?:\.\d{1,2})?)",
+            line,
+            re.IGNORECASE,
+        )
+        if not match:
+            return None
+        name = "".join(match[1].lower().split())
+        if name in parts:
+            return None
+        try:
+            parts[name] = _money(match[2])[0]
+        except ValueError:
+            return None
+    return sum(parts.values()) if "subtotal" in parts and len(parts) > 1 else None
+
+
+def total_warning(lines, amount):
+    expected = component_total(lines)
+    if expected is not None and expected != amount:
+        return f"Subtotal plus recognized tax and tip comes to INR {expected / 100:,.2f}. Check the printed total and any extra charges."
+    return ""
+
+
 def extract(lines):
     dates = set()
     totals = set()
@@ -130,7 +179,7 @@ def extract(lines):
             )
         match = re.fullmatch(
             r"(?:grand\s*total|total(?:\s*(?:amount|due|paid))?|amount\s*(?:paid|due|payable)|net\s*total)\s*[:=-]?\s*(?:[A-Z]{3}|Rs\.?|₹|[$€£])?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:INR)?",
-            line.strip(),
+            _label(line),
             re.IGNORECASE,
         )
         if match:

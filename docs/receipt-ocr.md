@@ -2,7 +2,7 @@
 
 Install the app requirements plus `python -m pip install -r requirements-ocr.txt` in your virtual environment. Start personal mode using the [local instructions](../README.md). Choose **Scan receipts**. This page is absent from the synthetic cloud entry point.
 
-RapidOCR runs packaged ONNX models locally. The app decodes images in memory, applies EXIF orientation and adjusts contrast on dim inputs. PDFium renders PDF pages. Tesseract is not required. No hosted OCR service receives scans.
+RapidOCR runs packaged ONNX models locally. The app decodes images in memory, applies EXIF orientation and adjusts contrast on dim inputs. PDFium renders PDF pages.  No hosted OCR service receives scans.
 
 ## Review a purchase
 
@@ -32,6 +32,12 @@ The parser was fixed before the [single scoring run](../data/receipt_study.json)
 | All | 18/24 | 18/24 | 16/24 | 8/24 |
 
 All six blurred receipts were rejected. We counted each rejection as a miss on all three fields. Of the 18 readable receipts, two needed a total correction. This measures mismatches against generated truth, not user behavior. Currency is checked separately by the user. The small sample lacks handwriting, complex layouts and real photographs.
+
+## Tilted receipt follow-up
+
+A diagnostic replay of the original two misses showed that RapidOCR read both numbers correctly but returned Grand Tota1. The old parser ignored this label. The revised parser recognizes that specific confusion without replacing digits in prices. A mismatch with subtotal plus recognized tax and tip now requires separate acknowledgement. Ambiguous breakdowns and discounts are excluded from the calculation. A blank total needs manual entry. Unreadable images show a retake or manual entry message.
+
+The [new paired study](../data/tilt_study.json) used seed 519742, different merchants, varied amounts, fonts and four tilt angles. Each of 20 new synthetic images went through RapidOCR once. Both versions parsed identical recognized lines. The original behavior was reproduced by stripping whitespace without label repair. Both versions got 20 merchants, 20 dates and 14 totals correct. Six totals were blank, requiring entry on 30% of receipts. No recognized total triggered an arithmetic warning. A deliberately inconsistent total exercises the warning separately. The follow-up shows no measured accuracy gain.
 
 ## Third-party synthetic statement check
 

@@ -162,3 +162,27 @@ def test_statement_image_signs_and_totals():
     assert not errors
     assert raw.amount.tolist() == [-45007, 10000]
     assert raw.date.dt.strftime("%Y-%m-%d").tolist() == ["2026-01-14", "2026-01-15"]
+
+
+def test_tilted_labels_and_component_guard():
+    lines = [
+        "Test Cafe",
+        "Subtota1 399.95",
+        "Tax 10.05",
+        "Tip 5.00",
+        "Grand Tota1 INR 415.00",
+    ]
+    assert r.extract(lines).amount == 41500
+    assert r.component_total(lines) == 41500
+    assert r.extract(["Subtota1 400.00"]).amount is None
+    assert r.extract(["Grand Tota1 INR 41S.00"]).amount is None
+    assert r.component_total(lines + ["Discount 5.00"]) is None
+    assert r.component_total(lines + ["Tax 1.00"]) is None
+    assert r.component_total(["Total 15"]) is None
+
+
+def test_warning_and_retake():
+    assert r.total_warning(["Subtotal 400", "Tax 10", "Tip 5"], 41501)
+    assert not r.total_warning(["Subtotal 400", "Tax 10", "Tip 5"], 41500)
+    with pytest.raises(ValueError, match="Retake.*manual"):
+        r.read(Image.new("RGB", (300, 300), "white"))

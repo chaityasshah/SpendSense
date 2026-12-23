@@ -53,6 +53,16 @@ def check(port):
             a.get_by_role("button", name="Add confirmed cash purchase")
         ).to_be_disabled()
         expect(b.get_by_label("Receipt merchant")).to_have_count(0)
+        total = a.get_by_label("Final total including tax and tip")
+        total.fill("450.08")
+        total.press("Enter")
+        expect(a.get_by_text("Subtotal plus recognized", exact=False)).to_be_visible()
+        expect(
+            a.get_by_role("button", name="Add confirmed cash purchase")
+        ).to_have_count(0)
+        total.fill("450.07")
+        total.press("Enter")
+        expect(a.get_by_text("Subtotal plus recognized", exact=False)).to_have_count(0)
         a.get_by_text("I verified these details", exact=False).click()
         click("Add confirmed cash purchase")
         expect(a.get_by_text("Recent transactions", exact=True)).to_be_visible()
@@ -60,6 +70,24 @@ def check(port):
         click("Undo cash entry")
         expect(a.get_by_text("No data", exact=True)).to_be_visible()
         expect(b.get_by_text("Upload scan", exact=True)).to_be_visible()
+        from PIL import Image, ImageFilter
+
+        image = Image.new("RGB", (480, 360), "white")
+        image.paste("black", (100, 80, 380, 160))
+        buf = BytesIO()
+        image.filter(ImageFilter.GaussianBlur(30)).save(buf, format="PNG")
+        b.locator('input[type="file"]').set_input_files(
+            {"name": "blur.png", "mimeType": "image/png", "buffer": buf.getvalue()}
+        )
+        b.get_by_role("button", name="Read locally").click()
+        expect(
+            b.get_by_text(
+                "Retake with sharper focus or use manual cash entry.", exact=False
+            )
+        ).to_be_visible()
+        expect(
+            b.get_by_role("button", name="Add confirmed cash purchase")
+        ).to_have_count(0)
         browser.close()
         print("Local receipt preview, confirmation, posting, undo and isolation passed")
 

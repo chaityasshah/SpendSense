@@ -40,6 +40,14 @@ def receipt_form(lines, book, key):
             "Check the merchant, ISO date, positive total and currency. INR receipts only."
         )
         return None
+    warning = receipts.total_warning(lines, amount)
+    if warning:
+        st.warning(warning)
+        if not st.checkbox(
+            "I checked the difference against the printed total",
+            key=key + "difference" + str(amount),
+        ):
+            return None
     corrected = receipts.Draft(merchant, when, amount, "INR")
     options = receipts.matches(book, corrected)
     uid = None

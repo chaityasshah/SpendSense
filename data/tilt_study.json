@@ -1,0 +1,24 @@
+{
+  "seed": 519742,
+  "synthetic": true,
+  "generator": "51c29e27d7f9eb112ac8c4d938c576efcea2853e1bb6890a866c0a4a09637dd4",
+  "parser": "bcb203f2f021ba88f94c3f0a52a6b2551bf1234b3e958df442cfd6fb367edd89",
+  "n": 20,
+  "results": {
+    "before": {
+      "merchant": 20,
+      "date": 20,
+      "total": 14,
+      "intervention": 6,
+      "missing": 6
+    },
+    "after": {
+      "merchant": 20,
+      "date": 20,
+      "total": 14,
+      "intervention": 6,
+      "missing": 6
+    }
+  },
+  "warnings": 0
+}

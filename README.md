@@ -45,6 +45,7 @@ Each row identifies the source of the evidence. No personal statements were used
 
 | Task | Evidence | Result |
 |---|---|---|
+| [Tilted receipt follow-up](data/tilt_study.json) | Synthetic | On 20 new tilted receipts both parsers read 14 totals and left six blank. All dates and merchants matched. |
 | [Receipt OCR](docs/receipt-ocr.md) | Synthetic | 18/24 merchant names and dates each, 16/24 totals exact. Two needed correction and six were rejected. |
 | [Statement extraction](docs/validation.md) | Third-party synthetic | 54/54 exact rows across three PDFs, including 24/24 on the held-out layout |
 | [Purchase classification](data/kaggle_study.md) | Third-party synthetic | 0.957 macro F1 vs 0.937 for keyword rules on 6,598 mapped purchases across 19 templates |
@@ -71,6 +72,6 @@ For personal imports on Windows, stop the demo and run `.\run_local.ps1`. On mac
 
 ## Limits and next steps
 
-SpendSense relies on statement exports. It has no live bank connection. [Supported layouts](data/import_compatibility.md) cover INR and selected text PDFs. Scanned statements are unsupported. The classification study groups several fine categories and excludes investment and EMI labels. Repeated templates limit what the high score says about unfamiliar merchants.
+SpendSense relies on statement exports. It has no live bank connection. [Supported layouts](data/import_compatibility.md) cover INR and selected text PDFs. Scanned statement support is limited to simple signed tables. Both third-party synthetic AgamiAI samples failed the import limits and used unsupported layouts. The classification study groups several fine categories and excludes investment and EMI labels. Repeated templates limit what the high score says about unfamiliar merchants.
 
-For offline receipt OCR, install `python -m pip install -r requirements-ocr.txt` in the app environment and open **Scan receipts** in local mode. See [OCR setup, review steps and limits](docs/receipt-ocr.md). The Account Aggregator sandbox remains planned. See the [interview guide](docs/interview.md), [validation and packaging notes](docs/validation.md), [technical notes](docs/technical-notes.md) and [training data licence](data/README.md).
+For offline receipt OCR with **RapidOCR**, install `python -m pip install -r requirements-ocr.txt` in the app environment and open **Scan receipts** in local mode. See [OCR setup, review steps and limits](docs/receipt-ocr.md). The Account Aggregator sandbox remains planned. See the [interview guide](docs/interview.md), [validation and packaging notes](docs/validation.md), [technical notes](docs/technical-notes.md) and [training data licence](data/README.md).
