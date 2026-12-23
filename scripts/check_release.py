@@ -109,6 +109,7 @@ def demo(port, capture):
             ("Overview", "Recent transactions"),
             ("Forecast", "Actual vs predicted"),
             ("Import data", "Try the three supported layouts"),
+            ("AA Simulation", "Simulation accounts"),
             ("Session settings", "Session settings"),
         ]:
             if label != "Overview":
@@ -119,6 +120,26 @@ def demo(port, capture):
                 expect(page.get_by_text(ready, exact=True).first).to_be_visible()
             expect(page.locator('input[type="file"]')).to_have_count(0)
             expect(page.get_by_text("Personal files", exact=True)).to_have_count(0)
+            if label == "AA Simulation":
+                for action, expected in [
+                    ("Request Simulation consent", "Simulation consent · Pending"),
+                    ("Approve Simulation access", "Simulation consent · Approved"),
+                    (
+                        "Fetch Simulation records",
+                        "Simulation records retrieved and reconciled.",
+                    ),
+                    (
+                        "Fetch Simulation records",
+                        "Already fetched. No duplicate rows added.",
+                    ),
+                    ("Revoke Simulation access", "Simulation consent · Revoked"),
+                ]:
+                    page.get_by_role("button", name=action).click()
+                    expect(page.get_by_text(expected, exact=True).first).to_be_visible()
+                    expect(page.locator('input[type="file"]')).to_have_count(0)
+                expect(
+                    page.get_by_role("button", name="Fetch Simulation records")
+                ).to_have_count(0)
             if capture and label in ("Overview", "Forecast"):
                 folder = Path("docs/images")
                 folder.mkdir(exist_ok=True, parents=True)

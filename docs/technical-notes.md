@@ -106,7 +106,7 @@ Each row must match the date, description, signed paise and reference in order. 
 
 ## Full V1 roadmap
 
-M3 expanded imports, M6 receipt OCR, M7 Account Aggregator sandbox and M8 validation and packaging are all **in scope**. M8 covers local packaging and validation. [M6](receipt-ocr.md) covers local receipt and limited statement OCR. M7 remains planned.
+M3 expanded imports, M6 receipt OCR, M7 Account Aggregator Simulation and M8 validation and packaging are all **in scope**. M8 covers local packaging and validation. [M6](receipt-ocr.md) covers local receipt and limited statement OCR. M7 is a local Simulation. Setu provider verification is pending.
 
 ## Inputs and limits
 - UTF-8 CSV with headers, date, description and either separate debit/credit fields, signed amount, or amount and DR/CR. Optional columns include Reference, Account Number, Balance, Statement Start and Statement End. Repeated account numbers generate stable masked names. Check nicknames when numbers are absent. The importer skips identical files and asks which account owns overlaps with matching references. Conflicting merchants stay in review. Examples are in examples/. There is no live bank connection.
@@ -124,3 +124,14 @@ The reconciliation benchmark in spendsense/benchmark.py contains 17 labelled pai
 See [validation instructions](validation.md) for clean installation, browser checks and deployment boundaries. The dedicated hosted entry point is `cloud_demo.py`.
 
 Run `python -m scripts.evaluate` only when you intend to refresh the bundled classification report. See [data provenance](../data/README.md). The classifier uses word and character TF-IDF with logistic regression.
+
+
+## Account Aggregator Simulation
+
+The Simulation reads only the bundled HDFC and ICICI examples. The account names identify fictional examples. Both the local and synthetic-only demo entry points use the same offline flow. No credentials are required in development or CI.
+
+A request fixes the selected accounts and inclusive dates within June 2026. Approval authorizes read-only retrieval for spending analysis until ten minutes after the request. The simulated account holder can deny access instead. Expiry uses a monotonic clock checked on interaction, so an idle tab may display old results until the next interaction. The expiry button lets a reviewer exercise this branch immediately.
+
+Retrieval parses the fictional rows, filters by the request and limits reported coverage to that range. Each account and range has a stable source key. The normal workspace and matching code deduplicate repeat fetches, reconcile transfers and classify spending. Results stay in a dedicated session object outside personal imports, exports and caches. An outage preserves any last successful result. Revocation, expiry on interaction, starting over and clearing the session discard access to the Simulation ledger. The bundled example files remain available for a new request.
+
+The full Simulation range gives 10 source records, one duplicate copy and a matched transfer pair. The two unresolved dining charges remain included in provisional spending of INR 4,049. No live provider was contacted. Consent screens, outage handling and expiry are simulated locally. Real identity checks, redirects, network retries and provider revocation are unverified.

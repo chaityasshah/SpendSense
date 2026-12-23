@@ -18,10 +18,18 @@ Built with Python, Streamlit, pandas, DuckDB, scikit-learn and Plotly. The demo 
 
 ![Synthetic forecast showing the selected method, held-out errors and category estimates](docs/images/forecast.png)
 
+## Account Aggregator Simulation
+
+Open **AA Simulation** and choose fictional accounts and dates in June 2026. Request consent, approve it as the simulated account holder, then fetch twice. The second fetch adds no rows. Try the outage switch, expiry and revocation. Results appear in a separate Simulation ledger, leaving your dashboard untouched.
+
+This Simulation runs entirely inside the app with bundled examples. No credentials, live bank data or Setu requests are involved. **Provider verification pending.** [Simulation scope and limitations](docs/technical-notes.md#account-aggregator-simulation)
+
 ## How it works
 
 ```mermaid
 flowchart TD
+    S[AA Simulation] --> T[Scoped fictional records in a separate session ledger]
+    T --> E
     A[Built-in fictional history] --> D[Source records in integer paise]
     B[Local CSV, Excel or text PDF] --> C[Map columns and validate balances]
     C --> D
@@ -74,4 +82,4 @@ For personal imports on Windows, stop the demo and run `.\run_local.ps1`. On mac
 
 SpendSense relies on statement exports. It has no live bank connection. [Supported layouts](data/import_compatibility.md) cover INR and selected text PDFs. Scanned statement support is limited to simple signed tables. Both third-party synthetic AgamiAI samples failed the import limits and used unsupported layouts. The classification study groups several fine categories and excludes investment and EMI labels. Repeated templates limit what the high score says about unfamiliar merchants.
 
-For offline receipt OCR with **RapidOCR**, install `python -m pip install -r requirements-ocr.txt` in the app environment and open **Scan receipts** in local mode. See [OCR setup, review steps and limits](docs/receipt-ocr.md). The Account Aggregator sandbox remains planned. See the [interview guide](docs/interview.md), [validation and packaging notes](docs/validation.md), [technical notes](docs/technical-notes.md) and [training data licence](data/README.md).
+For offline receipt OCR with **RapidOCR**, install `python -m pip install -r requirements-ocr.txt` in the app environment and open **Scan receipts** in local mode. See [OCR setup, review steps and limits](docs/receipt-ocr.md). See the [interview guide](docs/interview.md), [validation and packaging notes](docs/validation.md), [technical notes](docs/technical-notes.md) and [training data licence](data/README.md).

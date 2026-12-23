@@ -44,11 +44,11 @@
 
 **Decision and reason** — I used local OCR to propose a merchant, date, total and currency. The user checks the image and can link an existing payment without counting it twice. Six blurry synthetic receipts were rejected, so I kept manual entry and required confirmation.
 
-## M7 · Account Aggregator sandbox — planned
+## M7 · Account Aggregator Simulation
 
-**Problem** — Manual exports take time, but a student demo should not ask for banking credentials.
+**Problem** — How can I demonstrate consent and avoid double counting without access to a provider sandbox?
 
-**Planned decision and reason** — Demonstrate a consent flow with a sandbox and fictional accounts. Feed the resulting records through the same reconciliation checks. This would test the integration without claiming live access to bank accounts.
+**Decision and reason** — I built a local Simulation with fictional accounts and a separate session ledger. Selecting accounts and dates fixes what can be read. Approval, denial, expiry and revocation determine whether a fetch succeeds. Repeating a fetch keeps the same source keys so the same payments count once. Setu provider verification is pending.
 
 ## If asked about the ML score
 

@@ -26,10 +26,12 @@ def test_cloud_never_offers_personal_import(monkeypatch):
         assert all("Personal files" not in radio.options for radio in app.radio)
 
     assert not app.exception and len(app.metric) == 4
+    visit("AA Simulation")
     visit("Import data")
     visit("Import and replace")
     visit("Session settings")
     visit("Clear session")
+    visit("AA Simulation")
     visit("Import data")
     visit("Load full demo")
 

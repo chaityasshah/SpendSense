@@ -581,6 +581,7 @@ def main():
             ("Forecast", "query_stats"),
             ("Review center", "fact_check"),
             ("Import data", "upload_file"),
+            ("AA Simulation", "account_balance"),
             ("Model report", "model_training"),
             ("Session settings", "settings"),
         ]
@@ -602,6 +603,7 @@ def main():
                 not in (
                     "Home",
                     "Scan receipts",
+                    "AA Simulation",
                     "Import data",
                     "Model report",
                     "Session settings",
@@ -643,6 +645,11 @@ def main():
         st.caption("Session only · Changes disappear on reset or reload.")
     if s.page == "Home":
         views.home(LOCAL, reset, navigate)
+        return
+    if s.page == "AA Simulation":
+        from spendsense.aggregator_view import render
+
+        render(s, model)
         return
     if s.page == "Session settings":
         session_files()
